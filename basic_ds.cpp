@@ -26,18 +26,27 @@ void  insert_at_tail(Node*&head,Node*&tail,int val)
     newnode->prev=tail;
     tail = newnode;
 }
-void reverse_dll_print(Node*&tail)
+
+void delet_at_head(Node*&head,Node*&tail)
 {
-    if(tail == NULL)
+    
+    if(head == NULL)
     {
         return;
     }
-    while(tail != NULL)
+    Node*deletnode = head;
+    if(head->next== NULL)
     {
-        cout << tail->val << " ";
-        tail = tail->prev;
+        head = NULL;
+        tail = NULL;
+        delete deletnode;
+        return;
     }
-    cout << '\n';
+    
+    head->next->prev= NULL;
+    
+    head = head->next;
+    delete deletnode;
 }
 void print_dll(Node*&head)
 {
@@ -63,7 +72,8 @@ int main()
         }
         insert_at_tail(head,tail,val);
     }
+    delet_at_head(head,tail);
     print_dll(head);
-    reverse_dll_print(tail);
+    
     return 0;
 }
