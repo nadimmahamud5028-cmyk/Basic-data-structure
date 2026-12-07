@@ -4,42 +4,42 @@ class Node
 {
     public:
     int val;
-    Node*next;
     Node*prev;
+    Node*next;
     Node(int val)
     {
         this->val= val;
-        this->next=NULL;
-        this->prev=NULL;
+        this->prev= NULL;
+        this->next= NULL;
     }
 };
 
-void doubly_linked_list(Node*&head,Node*&tail,int val)
+void insert_at_any_pos(Node*&head,Node*&tail,int val,int idx)
 {
+    Node*tmp = head;
     Node*newnode = new Node(val);
     if(head == NULL)
     {
-        head = newnode;
-        tail = newnode;
+        newnode = head;
+        newnode = tail;
         return;
     }
-    if(tail == NULL)
+    
+    for(int i =0;i<idx-1;i++)
     {
-        head = newnode;
-        tail = newnode;
-        return;
+        tmp = tmp->next;
     }
-    newnode->prev= tail;
-    tail->next=newnode;
-    tail = newnode;
+    newnode->next=tmp->next;
+    tmp->next->prev=newnode;
+    tmp->next=newnode;
+    newnode->prev=tmp;
 }
-
-void print_ll(Node*&head)
+void print_dll(Node*head)
 {
     Node*tmp = head;
     while(tmp != NULL)
     {
-        cout << tmp->val<< " ";
+        cout << tmp->val << " ";
         tmp = tmp->next;
     }
 }
@@ -47,15 +47,17 @@ int main()
 {
     Node*head = new Node(10);
     Node*a = new Node(20);
-    Node*tail = new Node(30);
+    Node*b = new Node(30);
+    Node*tail = new Node(40);
     
-    head->next=a;
-    a->prev= head;
+    head->next= a;
+    a->prev=head;
+    a->next= b;
+    b->prev= a;
+    b->next=tail;
+    tail->prev=b;
 
-    a->next=tail;
-    tail->prev= a;
-
-    doubly_linked_list(head,tail,5);
-    print_ll(head);
+    insert_at_any_pos(head,tail,100,2);
+    print_dll(head);
     return 0;
 }
