@@ -14,17 +14,29 @@ class Node
         }
 };
 
-void postorder(Node*&root)
+void level_order(Node*&root)
 {
     if(root == NULL)
     {
+        cout << "No tree" << '\n';
         return;
     }
-    
-    postorder(root->left);
-    
-    postorder(root->right);
-    cout << root->val << " ";
+    queue<Node*>q;
+    q.push(root);
+    while(!q.empty())
+    {
+        Node* f = q.front();
+        cout << f->val << " ";
+        q.pop();
+        if(f->left != NULL)
+        {
+            q.push(f->left);
+        }
+        if(f->right != NULL)
+        {
+            q.push(f->right);
+        }
+    }
 }
 int main()
 {
@@ -41,6 +53,6 @@ int main()
     b->left=d;
     b->right=e;
 
-    postorder(root);
+    level_order(root);
     return 0;
 }
