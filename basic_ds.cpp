@@ -1,58 +1,85 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 class Node
 {
-    public:
-        int val;
-        Node*left;
-        Node*right;
-        Node(int val)
-        {
-            this->val=val;
-            this->left=NULL;
-            this->right=NULL;
-        }
-};
-
-void level_order(Node*&root)
-{
-    if(root == NULL)
+public:
+    int val;
+    Node *left;
+    Node *right;
+    Node(int val)
     {
-        cout << "No tree" << '\n';
-        return;
+        this->val = val;
+        this->left = NULL;
+        this->right = NULL;
     }
-    queue<Node*>q;
+};
+Node *input_tree()
+{
+    int val;
+    cin >> val;
+    Node *root = new Node(val);
+    queue<Node *> q;
     q.push(root);
-    while(!q.empty())
+    while (!q.empty())
     {
-        Node* f = q.front();
-        cout << f->val << " ";
+        Node *p = q.front();
         q.pop();
-        if(f->left != NULL)
+        int l, r;
+        Node *ml, *mr;
+        cin >> l >> r;
+        if (l == -1)
+        {
+            ml = NULL;
+        }
+        else
+        {
+            ml = new Node(l);
+        }
+        if(r == -1)
+        {
+            mr = NULL;
+        }
+        else
+        {
+            mr = new Node(r);
+        }
+        p->left=ml;
+        p->right=mr;
+        if(p->left)
+        {
+            q.push(p->left);
+        }
+        if(p->right)
+        {
+            q.push(p->right);
+        }
+
+    }
+    return root;
+}
+void level_order(Node *root)
+{
+    queue<Node *>q;
+    q.push(root);
+    while(! q.empty())
+    {
+        Node *f = q.front();
+        q.pop();
+        cout << f->val<< " ";
+        if(f->left)
         {
             q.push(f->left);
         }
-        if(f->right != NULL)
+        if(f->right)
         {
             q.push(f->right);
         }
     }
+
 }
 int main()
 {
-    Node*root = new Node(10);
-    Node*a = new Node(20);
-    Node*b = new Node(30);
-    Node*c = new Node(40);
-    Node*d = new Node(50);
-    Node*e = new Node(60);
-
-    root->left=a;
-    root->right=b;
-    a->left=c;
-    b->left=d;
-    b->right=e;
-
+    Node *root = input_tree();
     level_order(root);
     return 0;
 }
