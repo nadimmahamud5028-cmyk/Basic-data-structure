@@ -2,7 +2,7 @@
 using namespace std;
 int main()
 {
-    stack<int>st;
+    queue<int>st;
     int n;
     cin >> n;
     for(int i =0;i<n;i++)
@@ -13,7 +13,7 @@ int main()
     }
     while(!st.empty())
     {
-        cout << st.top() << " ";
+        cout << st.front() << " ";
         st.pop();
     }
     return 0;
