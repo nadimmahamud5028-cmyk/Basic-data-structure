@@ -96,12 +96,26 @@ void level_order(Node *root)
     }
     cout << '\n';
 }
-
+int max_height(Node *root)
+{
+    if(root == NULL)
+    {
+        return 0;
+    }
+    if(root->left == NULL && root->right == NULL)
+    {
+        return 1;
+    }
+    int l = max_height(root->left);
+    int r = max_height(root->right);
+    return max(l,r)+1;
+}
 int main()
 {
     Node *root = input_tree();
     level_order(root);
     cout << count_nodes(root)<< '\n';
     cout << count_leaf_nodes(root) << '\n';
+    cout << max_height(root) << '\n';
     return 0;
 }
