@@ -47,7 +47,20 @@ Node *input_tree()
     }
     return root;
 }
-
+int count_leaf_nodes(Node*root)
+{
+    if(root == NULL)
+    {
+        return 0;
+    }
+    if(root->left == NULL && root->right == NULL)
+    {
+        return 1;
+    }
+    int l = count_leaf_nodes(root->left);
+    int r = count_leaf_nodes(root->right);
+    return l+r;
+}
 int count_nodes(Node*root)
 {
     if(root == NULL)
@@ -88,6 +101,7 @@ int main()
 {
     Node *root = input_tree();
     level_order(root);
-    cout << count_nodes(root);
+    cout << count_nodes(root)<< '\n';
+    cout << count_leaf_nodes(root) << '\n';
     return 0;
 }
