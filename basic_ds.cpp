@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
+
 class Node
 {
 public:
@@ -13,73 +14,80 @@ public:
         this->right = NULL;
     }
 };
+
 Node *input_tree()
 {
     int val;
     cin >> val;
+    if (val == -1)
+        return NULL; // empty tree
+
     Node *root = new Node(val);
     queue<Node *> q;
     q.push(root);
+
     while (!q.empty())
     {
         Node *p = q.front();
         q.pop();
-        int l, r;
-        Node *ml, *mr;
-        cin >> l >> r;
-        if (l == -1)
-        {
-            ml = NULL;
-        }
-        else
-        {
-            ml = new Node(l);
-        }
-        if(r == -1)
-        {
-            mr = NULL;
-        }
-        else
-        {
-            mr = new Node(r);
-        }
-        p->left=ml;
-        p->right=mr;
-        if(p->left)
-        {
-            q.push(p->left);
-        }
-        if(p->right)
-        {
-            q.push(p->right);
-        }
 
+        int l, r;
+        cin >> l >> r;
+
+        Node *ml = (l == -1) ? NULL : new Node(l);
+        Node *mr = (r == -1) ? NULL : new Node(r);
+
+        p->left = ml;
+        p->right = mr;
+
+        if (p->left)
+            q.push(p->left);
+        if (p->right)
+            q.push(p->right);
     }
     return root;
 }
+
+int count_nodes(Node*root)
+{
+    if(root == NULL)
+    {
+        return 0;
+    }
+    int l = count_nodes(root->left);
+    int r = count_nodes(root->right);
+    return l+r+1;
+}
 void level_order(Node *root)
 {
-    queue<Node *>q;
+    if (root == NULL)
+    {
+        cout << "No tree" << '\n';
+        return;
+    }
+
+    queue<Node *> q;
     q.push(root);
-    while(! q.empty())
+
+    while (!q.empty())
     {
         Node *f = q.front();
         q.pop();
-        cout << f->val<< " ";
-        if(f->left)
-        {
-            q.push(f->left);
-        }
-        if(f->right)
-        {
-            q.push(f->right);
-        }
-    }
 
+        cout << f->val << " ";
+
+        if (f->left)
+            q.push(f->left);
+        if (f->right)
+            q.push(f->right);
+    }
+    cout << '\n';
 }
+
 int main()
 {
     Node *root = input_tree();
     level_order(root);
+    cout << count_nodes(root);
     return 0;
 }
